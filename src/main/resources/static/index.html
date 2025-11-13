@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Usuários - CRUD</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👥 Gerenciamento de Usuários</h1>
+            <p>CRUD completo para gerenciar usuários</p>
+        </header>
+
+        <!-- Formulário de Criação/Edição -->
+        <div class="card form-card">
+            <h2 id="form-title">➕ Criar Novo Usuário</h2>
+            <form id="usuario-form">
+                <input type="hidden" id="usuario-id">
+                
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" required 
+                           placeholder="Digite o nome do usuário" minlength="2" maxlength="100">
+                    <span class="error-message" id="nome-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="Digite o email do usuário">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Criar Usuário</button>
+                    <button type="button" id="cancel-btn" class="btn btn-secondary" style="display: none;">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tabela de Usuários -->
+        <div class="card">
+            <h2>📋 Lista de Usuários</h2>
+            <div id="loading" class="loading">Carregando...</div>
+            <div id="error-message" class="error-alert" style="display: none;"></div>
+            
+            <div id="usuarios-container">
+                <table id="usuarios-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-field="id">
+                                ID <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-field="nome">
+                                Nome <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-field="email">
+                                Email <span class="sort-indicator"></span>
+                            </th>
+                            <th class="sortable" data-field="dataCriacao">
+                                Data de Criação <span class="sort-indicator"></span>
+                            </th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usuarios-tbody">
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginação -->
+            <div class="pagination-container">
+                <div class="pagination" id="pagination">
+                </div>
+                <div class="page-size-selector">
+                    <label for="page-size">Itens por página:</label>
+                    <select id="page-size">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirmar Exclusão</h3>
+            <p>Tem certeza que deseja excluir este usuário?</p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="confirmarExclusao()">Sim, Excluir</button>
+                <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
